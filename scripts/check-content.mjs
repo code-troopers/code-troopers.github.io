@@ -5,7 +5,7 @@
 import {readdirSync, readFileSync, writeFileSync, existsSync, statSync} from "node:fs";
 import {join, relative} from "node:path";
 import {createHash} from "node:crypto";
-import yaml from "js-yaml";
+import {load as loadYaml} from "js-yaml";
 
 const CONTENT = "site/content";
 // Fields each entry must define, per content section
@@ -43,7 +43,7 @@ function parse(file) {
   const text = readFileSync(file, "utf8");
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) throw new Error("missing YAML frontmatter (--- block at the top of the file)");
-  return {fm: yaml.load(match[1]) || {}, body: text.slice(match[0].length)};
+  return {fm: loadYaml(match[1]) || {}, body: text.slice(match[0].length)};
 }
 
 for (const [section, required] of Object.entries(SECTIONS)) {
